@@ -1,0 +1,707 @@
+/* General styles and resets */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+body {
+  background: #fafafa;
+  color: #333;
+  padding-bottom: 60px;
+  overflow-y: scroll;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+/* Dark Mode styles */
+body.dark-mode {
+  background: #121212;
+  color: #e0e0e0;
+}
+body.dark-mode header {
+  background: #1f1f1f;
+  border-bottom-color: #333;
+  color: #e0e0e0;
+}
+body.dark-mode header .logo {
+  -webkit-text-fill-color: #e0e0e0;
+  background: none;
+}
+body.dark-mode .header-left span, body.dark-mode .header-right span {
+  color: #e0e0e0;
+}
+body.dark-mode .app {
+  border-color: #333;
+}
+body.dark-mode .page-content {
+  background: #121212;
+}
+body.dark-mode .home-stories {
+  background: #1f1f1f;
+  border-bottom-color: #333;
+}
+body.dark-mode .story p {
+  color: #e0e0e0;
+}
+body.dark-mode .post {
+  background: #1f1f1f;
+  border-color: #333;
+  box-shadow: 0 2px 4px rgba(255,255,255,0.05);
+}
+body.dark-mode .post-header img {
+  border-color: #555;
+}
+body.dark-mode .post-username {
+  color: #e0e0e0;
+}
+body.dark-mode .post-actions button {
+  color: #e0e0e0;
+}
+body.dark-mode .post-actions .liked {
+  color: red;
+}
+body.dark-mode .post-likes,
+body.dark-mode .post-caption,
+body.dark-mode .post-comments {
+  color: #e0e0e0;
+}
+body.dark-mode .post-comments {
+  color: #b0b0b0;
+}
+body.dark-mode .post-time {
+  color: #888;
+}
+body.dark-mode .modal-content {
+  background: #1f1f1f;
+  box-shadow: 0 5px 15px rgba(255,255,255,0.1);
+}
+body.dark-mode .modal input,
+body.dark-mode .modal textarea {
+  background: #2b2b2b;
+  border-color: #555;
+  color: #e0e0e0;
+}
+body.dark-mode .modal .close {
+  color: #aaa;
+}
+body.dark-mode .bottom-nav {
+  background: #1f1f1f;
+  border-top-color: #333;
+}
+body.dark-mode .nav-item {
+  color: #e0e0e0;
+}
+body.dark-mode .nav-item.active {
+  color: #0095f6;
+}
+body.dark-mode .nav-item .nav-avatar {
+  border-color: #aaa;
+}
+body.dark-mode .nav-item.active .nav-avatar {
+  border-color: #0095f6;
+}
+body.dark-mode #profile-page .profile-bio {
+  color: #b0b0b0;
+}
+body.dark-mode #profile-page .profile-btn {
+  background: #2b2b2b;
+  border-color: #555;
+  color: #e0e0e0;
+}
+body.dark-mode #profile-page .profile-btn:hover {
+  background: #3a3a3a;
+}
+body.dark-mode #edit-profile-page .edit-profile-content {
+  background: #1f1f1f;
+}
+body.dark-mode #edit-profile-page label {
+  color: #e0e0e0;
+}
+body.dark-mode #edit-profile-page input[type="text"],
+body.dark-mode #edit-profile-page textarea {
+  background: #2b2b2b;
+  border-color: #555;
+  color: #e0e0e0;
+}
+body.dark-mode #edit-profile-page .cancel-btn {
+  background: #2b2b2b;
+  color: #e0e0e0;
+}
+body.dark-mode #edit-profile-page .cancel-btn:hover {
+  background: #3a3a3a;
+}
+
+/* Main App Container */
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  border: 1px solid #e1e1e1;
+  min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-bottom: 60px;
+  overflow-y: scroll;
+}
+
+/* Page containers */
+.page-content {
+  display: none;
+  width: 100%;
+  min-height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  padding-top: 60px;
+  padding-bottom: 20px;
+  background: #fafafa;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+.page-content.active {
+  display: block;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #e1e1e1;
+  background: white;
+  position: fixed;
+  top: 48px;
+  left: 0;
+  width: 100%;
+  max-width: 600px;
+  z-index: 20;
+  margin: 0 auto;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease, top 0.5s ease;
+}
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.header-left span, .header-right span {
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.5s ease;
+}
+.header-title {
+  font-weight: bold;
+  font-size: 18px;
+  transition: color 0.5s ease;
+}
+header .logo {
+  font-weight: bold;
+  font-size: 30px;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-left: 15px;
+  transition: -webkit-text-fill-color 0.5s ease, background 0.5s ease;
+}
+.add-post-header-btn, .message-header-btn, .theme-toggle-btn {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* القصص */
+.home-stories {
+  display: flex;
+  padding: 15px;
+  background: white;
+  overflow-x: auto;
+  gap: 15px;
+  border-bottom: 1px solid #e1e1e1;
+  transition: background 0.5s ease, border-color 0.5s ease;
+}
+.story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.story img {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #e1065a;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 2px;
+  transition: border-color 0.5s ease;
+}
+.story p {
+  font-size: 12px;
+  margin-top: 5px;
+  white-space: nowrap;
+  transition: color 0.5s ease;
+}
+
+/* المنشورات */
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 15px;
+}
+.post {
+  background: white;
+  border: 1px solid #e1e1e1;
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+.post-header {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+}
+.post-header img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 10px;
+  transition: border-color 0.5s ease;
+}
+.post-username {
+  font-weight: bold;
+  font-size: 14px;
+  transition: color 0.5s ease;
+}
+.post > img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+.post-actions {
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+.post-actions .left-buttons {
+  display: flex;
+  gap: 15px;
+}
+.post-actions button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.5s ease;
+}
+.like {
+  color: #333;
+}
+.liked {
+  color: red;
+}
+.comment, .share {
+  color: #333;
+}
+.post-likes {
+  padding: 0 10px;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 5px;
+  display: block;
+  transition: color 0.5s ease;
+}
+.post-caption {
+  padding: 0 10px;
+  font-size: 14px;
+  margin: 5px 0;
+  transition: color 0.5s ease;
+}
+.post-comments {
+  padding: 0 10px;
+  font-size: 13px;
+  color: #777;
+  margin: 5px 0;
+  transition: color 0.5s ease;
+}
+.post-time {
+  padding: 0 10px;
+  color: #999;
+  font-size: 12px;
+  margin: 5px 0 10px;
+  transition: color 0.5s ease;
+}
+
+/* Modal for New Post */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+}
+.modal input, .modal textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  transition: background 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+}
+.modal button {
+  padding: 10px 15px;
+  background: #0095f6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+.modal button:hover {
+  background: #007bb5;
+}
+.close {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+  color: #777;
+  transition: color 0.5s ease;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 0;
+  background: white;
+  border-top: 1px solid #e1e1e1;
+  z-index: 99;
+  transition: background 0.5s ease, border-top-color 0.5s ease;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #333;
+  text-decoration: none;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 5px;
+  transition: color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease-out;
+}
+.nav-item .icon {
+  font-size: 24px;
+  margin-bottom: 2px;
+}
+.nav-item .nav-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #333;
+  margin-bottom: 2px;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease-out;
+}
+.nav-item:hover {
+  transform: scale(1.05);
+  opacity: 0.8;
+}
+.nav-item.active {
+  color: #0095f6;
+  transform: scale(1.1);
+  font-weight: bold;
+}
+.nav-item.active .nav-avatar {
+  border-color: #0095f6;
+}
+.nav-item-glow {
+  transform: scale(1.15);
+  box-shadow: 0 0 10px 3px rgba(0, 149, 246, 0.7);
+  color: #0095f6;
+}
+.nav-item-glow .nav-avatar {
+  border-color: #0095f6;
+  box-shadow: 0 0 10px 3px rgba(0, 149, 246, 0.7);
+}
+
+/* Profile Page Specific Styles */
+#profile-page .profile-header {
+  display: flex;
+  align-items: center;
+  padding: 20px 15px;
+  gap: 20px;
+}
+#profile-page .profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+#profile-page .profile-info {
+  flex-grow: 1;
+}
+#profile-page .profile-username {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+#profile-page .profile-stats {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 15px;
+}
+#profile-page .stat-item {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+#profile-page .stat-value {
+  font-weight: bold;
+  font-size: 16px;
+}
+#profile-page .profile-bio {
+  padding: 0 15px 15px;
+  font-size: 14px;
+  color: #555;
+  transition: color 0.5s ease;
+}
+#profile-page .profile-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 15px 20px;
+}
+#profile-page .profile-btn {
+  flex-grow: 1;
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  transition: background 0.2s ease-in-out, border-color 0.5s ease, color 0.5s ease;
+}
+#profile-page .profile-btn:hover {
+  background: #f0f0f0;
+}
+#profile-page .profile-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 2px;
+}
+#profile-page .profile-post-item {
+  width: 100%;
+  padding-bottom: 100%;
+  position: relative;
+  overflow: hidden;
+}
+#profile-page .profile-post-item img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Edit Profile Page Styles */
+#edit-profile-page .edit-profile-content {
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: background 0.5s ease;
+}
+#edit-profile-page .edit-profile-avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+#edit-profile-page .edit-profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+#edit-profile-page .change-photo-btn {
+  background: none;
+  border: none;
+  color: #0095f6;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 5px;
+}
+#edit-profile-page label {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 5px;
+  display: block;
+  color: #555;
+  transition: color 0.5s ease;
+}
+#edit-profile-page input[type="text"],
+#edit-profile-page textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  color: #333;
+  background: white;
+  transition: background 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+}
+#edit-profile-page textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+#edit-profile-page .edit-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+#edit-profile-page .edit-actions button {
+  flex-grow: 1;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s ease-in-out;
+}
+#edit-profile-page .save-btn {
+  background: #0095f6;
+  color: white;
+}
+#edit-profile-page .save-btn:hover {
+  background: #007bb5;
+}
+#edit-profile-page .cancel-btn {
+  background: #efefef;
+  color: #333;
+  transition: background 0.2s ease-in-out, color 0.5s ease;
+}
+#edit-profile-page .cancel-btn:hover {
+  background: #e0e0e0;
+}
+
+/* New top menu bar icon */
+#top-menu-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: 600px;
+  z-index: 21;
+  padding: 10px 15px;
+  margin: 0 auto;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #e1e1e1;
+  transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+body.dark-mode #top-menu-bar {
+  background: #1f1f1f;
+  border-bottom-color: #333;
+}
+#open-animated-menu-btn {
+  font-size: 28px;
+  cursor: pointer;
+  color: #333;
+  transition: color 0.5s ease;
+}
+body.dark-mode #open-animated-menu-btn {
+  color: #e0e0e0;
+}
+
+/* Animated Full-Screen Menu Overlay */
+#animated-menu {
+  position: fixed;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: top 0.5s ease-in-out;
+  flex-direction: column;
+  color: white;
+}
+#animated-menu.open {
+  top: 0;
+}
+#animated-menu .animated-content {
+  background: #222;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 90%;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  transform: translateY(-20px);
+  opacity: 0;
+  animation: fadeAndSlideIn 0.5s forwards ease-out 0.1s;
+}
+body.dark-mode #animated-menu .animated-content {
+  background: #333;
+}
+@keyframes fadeAndSlideIn {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+#animated-menu .close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 30px;
+  cursor: pointer;
+  color: #fff;
+  transition: color 0.5s ease;
+}
+body.dark-mode #animated-menu .close-btn {
+  color: #e0e0e0;
+}

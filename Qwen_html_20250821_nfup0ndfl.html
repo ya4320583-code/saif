@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>استا</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- شريط القائمة العلوي -->
+  <div id="top-menu-bar">
+    <span id="open-animated-menu-btn">☰</span>
+  </div>
+
+  <!-- الحاوية الرئيسية -->
+  <div class="app">
+    <!-- الشريط العلوي (Fixed) -->
+    <header id="main-header">
+      <div class="header-left">
+        <span class="add-post-header-btn">➕</span>
+        <span class="message-header-btn">✈️</span>
+      </div>
+      <div class="header-right">
+        <span class="theme-toggle-btn" id="theme-toggle-btn"></span>
+        <div class="logo">استا</div>
+      </div>
+    </header>
+
+    <!-- رأس صفحة تعديل الملف الشخصي -->
+    <header id="edit-profile-header" style="display: none;">
+      <div class="header-left">
+        <span>✕</span>
+      </div>
+      <div class="header-title">تعديل الملف الشخصي</div>
+      <div class="header-right">
+        <span>✔️</span>
+      </div>
+    </header>
+
+    <!-- رأس صفحة الرسائل -->
+    <header id="messages-header" style="display: none;">
+      <div class="header-left">
+        <span>✕</span>
+      </div>
+      <div class="header-title">الرسائل</div>
+      <div class="header-right">
+        <span class="new-message-btn">➕</span>
+      </div>
+    </header>
+
+    <!-- الصفحات -->
+    <div id="home-page" class="page-content active">
+      <div class="home-stories">
+        <div class="story">
+          <img src="https://i.pravatar.cc/150?img=1" alt="قصتك">
+          <p>أنت</p>
+        </div>
+        <div class="story">
+          <img src="https://i.pravatar.cc/150?img=2" alt="صديق">
+          <p>سارة</p>
+        </div>
+        <div class="story">
+          <img src="https://i.pravatar.cc/150?img=3" alt="صديق">
+          <p>أحمد</p>
+        </div>
+        <div class="story">
+          <img src="https://i.pravatar.cc/150?img=4" alt="صديق">
+          <p>ليلى</p>
+        </div>
+      </div>
+      <div class="posts-list" id="home-posts-container"></div>
+    </div>
+
+    <div id="search-page" class="page-content">
+      <div style="padding: 20px; text-align: center; font-size: 20px; color: #555;">صفحة البحث (قريبًا) 🔍</div>
+    </div>
+    <div id="reels-page" class="page-content">
+      <div style="padding: 20px; text-align: center; font-size: 20px; color: #555;">صفحة المقاطع (قريبًا) 🎬</div>
+    </div>
+    <div id="shop-page" class="page-content">
+      <div style="padding: 20px; text-align: center; font-size: 20px; color: #555;">صفحة المتجر (قريبًا) 🛍️</div>
+    </div>
+
+    <div id="profile-page" class="page-content">
+      <div class="profile-header">
+        <img class="profile-avatar" id="profile-avatar-display" src="https://i.pravatar.cc/150?u=currentuser" alt="صورة ملفك الشخصي">
+        <div class="profile-info">
+          <div class="profile-username" id="profile-username-display">أنا</div>
+          <div class="profile-stats">
+            <div class="stat-item">
+              <span class="stat-value" id="profile-posts-count">0</span>
+              <span>منشورات</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">123K</span>
+              <span>متابعين</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">456</span>
+              <span>متابِع</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="profile-bio" id="profile-bio-display">مرحباً! هذا هو ملفي الشخصي. أشارك هنا مغامراتي وإبداعاتي.</div>
+      <div class="profile-buttons">
+        <button class="profile-btn">إنشاء منشور جديد</button>
+        <button class="profile-btn">تعديل الملف الشخصي</button>
+      </div>
+      <div class="profile-posts-grid" id="profile-posts-container"></div>
+    </div>
+
+    <div id="edit-profile-page" class="page-content">
+      <div class="edit-profile-content">
+        <div class="edit-profile-avatar-section">
+          <img class="edit-profile-avatar" id="edit-profile-avatar-input" src="https://i.pravatar.cc/150?u=currentuser" alt="صورة ملفك الشخصي">
+          <button class="change-photo-btn">تغيير صورة الملف الشخصي</button>
+        </div>
+        <div>
+          <label for="edit-profile-name">الاسم</label>
+          <input type="text" id="edit-profile-name" value="">
+        </div>
+        <div>
+          <label for="edit-profile-username">اسم المستخدم</label>
+          <input type="text" id="edit-profile-username" value="">
+        </div>
+        <div>
+          <label for="edit-profile-bio">السيرة الذاتية</label>
+          <textarea id="edit-profile-bio"></textarea>
+        </div>
+        <div class="edit-actions">
+          <button class="save-btn">حفظ التغييرات</button>
+          <button class="cancel-btn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="messages-page" class="page-content">
+      <div style="padding: 20px; text-align: center; font-size: 20px; color: #555;">صفحة الرسائل (قريبًا) ✉️</div>
+    </div>
+  </div>
+
+  <!-- القائمة المتحركة -->
+  <div id="animated-menu">
+    <div class="animated-content">
+      <span class="close-btn">✕</span>
+      <h2>المحتوى الجميل</h2>
+      <p>هنا ستجد محتويات متحركة بشكل جميل!</p>
+      <p>يمكنك إضافة أي شيء هنا: روابط، صور، نص، إلخ.</p>
+      <ul>
+        <li><a href="#" style="color: white; text-decoration: none; font-size: 18px;">الخيار 1</a></li>
+        <li><a href="#" style="color: white; text-decoration: none; font-size: 18px;">الخيار 2</a></li>
+        <li><a href="#" style="color: white; text-decoration: none; font-size: 18px;">الخيار 3</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- نموذج النشر -->
+  <div class="modal" id="post-modal">
+    <div class="modal-content">
+      <div class="close">✖️</div>
+      <h3>انشر منشورًا جديدًا</h3>
+      <input type="text" id="post-username" placeholder="اسمك" value="أنا">
+      <input type="text" id="post-image" placeholder="رابط الصورة">
+      <textarea id="post-caption" placeholder="اكتب وصفًا..."></textarea>
+      <button>نشر</button>
+    </div>
+  </div>
+
+  <!-- شريط التنقل السفلي -->
+  <footer class="bottom-nav">
+    <div class="nav-item" id="nav-profile">
+      <img id="nav-profile-avatar" class="icon nav-avatar" src="" alt="ملفي">
+      <span>ملف شخصي</span>
+    </div>
+    <div class="nav-item" id="nav-search">
+      <span class="icon">🔍</span>
+      <span>بحث</span>
+    </div>
+    <div class="nav-item" id="nav-reels">
+      <span class="icon">🎬</span>
+      <span>مقاطع</span>
+    </div>
+    <div class="nav-item" id="nav-shop">
+      <span class="icon">🛍️</span>
+      <span>متجر</span>
+    </div>
+    <div class="nav-item" id="nav-home">
+      <span class="icon">🏠</span>
+      <span>الرئيسية</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
